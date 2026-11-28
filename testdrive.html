@@ -383,8 +383,9 @@
             transform: translateY(0);
         }
 
-        /* Секция сертификата: на ПК отображается как стильная панель до прохождения 3 шагов */
+        /* Секция сертификата: на ПК отображается как неактивная засветленная зона до прохождения 3 шагов */
         .certificate-section {
+            position: relative;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -398,16 +399,35 @@
             text-align: center;
             width: 100%;
             box-sizing: border-box;
+            overflow: hidden;
             transition: all 0.4s ease;
         }
 
+        .certificate-section:not(.active) {
+            pointer-events: none;
+            user-select: none;
+            border-color: rgba(148, 197, 233, 0.45);
+            box-shadow: 0 10px 24px rgba(148, 197, 233, 0.18);
+        }
+
+        .certificate-section:not(.active)::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(224, 242, 254, 0.34) 0%, rgba(240, 249, 255, 0.42) 100%);
+            pointer-events: none;
+        }
+
         .certificate-section p.cert-locked-hint {
+            position: relative;
+            z-index: 1;
             font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
             font-size: 1.4vw;
             font-weight: 700;
             line-height: 1.35;
             margin: 0;
             color: #4df3ff;
+            opacity: 0.72;
         }
 
         #certUnlockedContent {
