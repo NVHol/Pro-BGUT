@@ -380,23 +380,50 @@
             transform: translateY(0);
         }
 
-        /* Секция сертификата (скрыта до прохождения всех 3 шагов) */
+        /* Секция сертификата: на ПК отображается как спокойная заглушка до прохождения 3 шагов */
         .certificate-section {
-            display: none;
-            background: linear-gradient(135deg, rgba(13, 40, 75, 0.88) 0%, rgba(4, 14, 30, 0.94) 100%);
-            border: 2px solid #4df3ff;
-            box-shadow: 0 20px 40px rgba(0, 210, 255, 0.35);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 130px;
+            background: linear-gradient(135deg, rgba(13, 40, 75, 0.82) 0%, rgba(4, 14, 30, 0.92) 100%);
+            border: 1.5px solid rgba(0, 210, 255, 0.32);
+            box-shadow: 0 14px 32px rgba(4, 14, 30, 0.14);
             border-radius: 16px;
-            padding: 18px 25px;
+            padding: 20px 25px;
             text-align: center;
             width: 100%;
             box-sizing: border-box;
-            transition: all 0.5s ease;
+            transition: all 0.4s ease;
+        }
+
+        .cert-locked-hint {
+            color: #93bde8;
+            font-size: 1.05vw;
+            font-weight: 500;
+            letter-spacing: 0.2px;
+            margin: 0;
+        }
+
+        #certUnlockedContent {
+            display: none;
+            width: 100%;
         }
 
         .certificate-section.active {
-            display: block;
+            min-height: auto;
+            border: 2px solid #4df3ff;
+            box-shadow: 0 20px 40px rgba(0, 210, 255, 0.35);
             animation: labFadeIn 0.4s ease forwards;
+        }
+
+        .certificate-section.active .cert-locked-hint {
+            display: none;
+        }
+
+        .certificate-section.active #certUnlockedContent {
+            display: block;
         }
 
         .certificate-section h3 {
@@ -687,6 +714,10 @@
                 padding: 13px 14px;
             }
 
+            .certificate-section:not(.active) {
+                display: none !important;
+            }
+
             .certificate-section h3 {
                 font-size: 16px;
             }
@@ -806,48 +837,51 @@
 
             </div>
 
-            <!-- Секция сертификата (появляется после прохождения всех 3 шагов) -->
+            <!-- Секция сертификата -->
             <div class="certificate-section" id="certSection">
-                
-                <!-- Форма ввода данных -->
-                <div id="formContainer">
-                    <h3>Поздравляем! Все шаги пройдены!</h3>
-                    <p>Введите ваши данные, чтобы получить именной сертификат:</p>
-                    
-                    <div class="cert-form">
-                        <div class="name-button-row">
-                            <input type="text" class="cert-input" placeholder="Ваше ФИО (например, Иванов Алексей)" id="userName" oninput="validateForm()">
-                            <button class="pro-btn get-cert-equal-btn" id="getCertBtn" onclick="generateCertificate()" disabled>Получить сертификат</button>
-                            <input type="email" class="cert-input email-hidden-field" placeholder="Ваш Email (для получения новостей и сертификата)" id="userEmail" oninput="validateForm()">
-                        </div>
+                <p class="cert-locked-hint">Именной сертификат откроется здесь после прохождения всех трёх шагов</p>
+
+                <div id="certUnlockedContent">
+                    <!-- Форма ввода данных -->
+                    <div id="formContainer">
+                        <h3>Поздравляем! Все шаги пройдены!</h3>
+                        <p>Введите ваши данные, чтобы получить именной сертификат:</p>
                         
-                        <div class="action-row">
-                            <label class="checkbox-container">
-                                <input type="checkbox" id="userConsent" onchange="validateForm()">
-                                <span>Я даю <a href="soglasie.pdf" target="_blank" style="color: #00d2ff; text-decoration: underline;">согласие на обработку персональных данных и получение рассылок</a></span>
-                            </label>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Блок готового сертификата -->
-                <div class="certificate-preview-box" id="previewContainer">
-                    <h3>Ваш именной сертификат готов!</h3>
-                    
-                    <div class="cert-image-container" id="certCardToSave">
-                        <img src="cert.jpg" alt="Шаблон сертификата" id="certTemplateImg">
-                        <div class="cert-text-overlay">
-                            <div class="cert-subtitle">о прохождении интерактивной профориентационной программы</div>
-                            <div class="cert-intro">Настоящий сертификат подтверждает, что</div>
-                            <div class="cert-name-highlight" id="certUserNameDisplay">Фамилия Имя Отчество</div>
-                            <div class="cert-description">успешно прошел(а) виртуальный профориентационный квест «Pro-БГУТ: Студент на час», ознакомился(а) с материально-технической базой университета и продемонстрировал(а) высокий уровень интереса к инженерно-технологическому профилю.</div>
-                            <div class="cert-footer-date">г. Могилев, 2026 г.</div>
+                        <div class="cert-form">
+                            <div class="name-button-row">
+                                <input type="text" class="cert-input" placeholder="Ваше ФИО (например, Иванов Алексей)" id="userName" oninput="validateForm()">
+                                <button class="pro-btn get-cert-equal-btn" id="getCertBtn" onclick="generateCertificate()" disabled>Получить сертификат</button>
+                                <input type="email" class="cert-input email-hidden-field" placeholder="Ваш Email (для получения новостей и сертификата)" id="userEmail" oninput="validateForm()">
+                            </div>
+                            
+                            <div class="action-row">
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="userConsent" onchange="validateForm()">
+                                    <span>Я даю <a href="soglasie.pdf" target="_blank" style="color: #00d2ff; text-decoration: underline;">согласие на обработку персональных данных и получение рассылок</a></span>
+                                </label>
+                            </div>
                         </div>
                     </div>
 
-                    <div class="cert-buttons-row">
-                        <button class="action-btn-large btn-download" onclick="downloadCertificateWithData()">СКАЧАТЬ</button>
-                        <button class="action-btn-large btn-share" onclick="shareCertificate()">ПОДЕЛИТЬСЯ</button>
+                    <!-- Блок готового сертификата -->
+                    <div class="certificate-preview-box" id="previewContainer">
+                        <h3>Ваш именной сертификат готов!</h3>
+                        
+                        <div class="cert-image-container" id="certCardToSave">
+                            <img src="cert.jpg" alt="Шаблон сертификата" id="certTemplateImg">
+                            <div class="cert-text-overlay">
+                                <div class="cert-subtitle">о прохождении интерактивной профориентационной программы</div>
+                                <div class="cert-intro">Настоящий сертификат подтверждает, что</div>
+                                <div class="cert-name-highlight" id="certUserNameDisplay">Фамилия Имя Отчество</div>
+                                <div class="cert-description">успешно прошел(а) виртуальный профориентационный квест «Pro-БГУТ: Студент на час», ознакомился(а) с материально-технической базой университета и продемонстрировал(а) высокий уровень интереса к инженерно-технологическому профилю.</div>
+                                <div class="cert-footer-date">г. Могилев, 2026 г.</div>
+                            </div>
+                        </div>
+
+                        <div class="cert-buttons-row">
+                            <button class="action-btn-large btn-download" onclick="downloadCertificateWithData()">СКАЧАТЬ</button>
+                            <button class="action-btn-large btn-share" onclick="shareCertificate()">ПОДЕЛИТЬСЯ</button>
+                        </div>
                     </div>
                 </div>
 
