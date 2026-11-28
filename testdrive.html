@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Тест-драйв специальностей — Pro-БГУТ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     <style>
@@ -380,29 +383,36 @@
             transform: translateY(0);
         }
 
-        /* Секция сертификата: на ПК отображается на уровне шагов до прохождения 3 шагов */
+        /* Секция сертификата: на ПК отображается как стильная панель до прохождения 3 шагов */
         .certificate-section {
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            min-height: 170px;
-            background: linear-gradient(135deg, rgba(13, 40, 75, 0.88) 0%, rgba(4, 14, 30, 0.94) 100%);
-            border: 2px solid #4df3ff;
-            box-shadow: 0 20px 40px rgba(0, 210, 255, 0.35);
+            min-height: 130px;
+            background: linear-gradient(135deg, rgba(13, 40, 75, 0.86) 0%, rgba(4, 14, 30, 0.94) 100%);
+            border: 1.5px solid rgba(0, 210, 255, 0.35);
+            box-shadow: 0 14px 32px rgba(4, 14, 30, 0.16);
             border-radius: 16px;
-            padding: 18px 25px;
+            padding: 22px 28px;
             text-align: center;
             width: 100%;
             box-sizing: border-box;
-            transition: all 0.5s ease;
+            transition: all 0.4s ease;
         }
 
-        .certificate-section h3.cert-locked-title {
-            color: #4df3ff;
-            font-size: 1.4vw;
-            font-weight: 700;
+        .certificate-section p.cert-locked-hint {
+            font-family: 'Montserrat', 'Segoe UI', sans-serif;
+            font-size: 1.18vw;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            line-height: 1.4;
             margin: 0;
+            color: #7dd3fc;
+            background: linear-gradient(90deg, #e0f2fe 0%, #7dd3fc 50%, #38bdf8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 10px rgba(56, 189, 248, 0.28));
         }
 
         #certUnlockedContent {
@@ -412,32 +422,17 @@
 
         .certificate-section.active {
             min-height: auto;
+            border: 2px solid #4df3ff;
+            box-shadow: 0 20px 40px rgba(0, 210, 255, 0.35);
             animation: labFadeIn 0.4s ease forwards;
         }
 
-        .certificate-section.active .cert-locked-title {
+        .certificate-section.active .cert-locked-hint {
             display: none;
         }
 
         .certificate-section.active #certUnlockedContent {
             display: block;
-        }
-
-        /* На ПК пока шаги не пройдены, эта панель стоит на месте сетки шагов (на том же уровне) */
-        .testdrive-main:not(.all-completed) .steps-grid {
-            display: none;
-        }
-
-        .testdrive-main:not(.all-completed) .certificate-section {
-            order: 1;
-        }
-
-        .testdrive-main:not(.all-completed) .progress-box {
-            order: 2;
-        }
-
-        .testdrive-main:not(.all-completed) .testdrive-title {
-            order: 3;
         }
 
         .certificate-section h3 {
@@ -671,22 +666,6 @@
                 text-align: center !important;
             }
 
-            .testdrive-main:not(.all-completed) .steps-grid {
-                display: grid !important;
-            }
-
-            .testdrive-main:not(.all-completed) .progress-box {
-                order: 0 !important;
-            }
-
-            .testdrive-main:not(.all-completed) .testdrive-title {
-                order: 0 !important;
-            }
-
-            .testdrive-main:not(.all-completed) .certificate-section {
-                order: 0 !important;
-            }
-
             .progress-box {
                 padding: 8px 12px;
             }
@@ -817,7 +796,7 @@
         </header>
 
         <!-- Основная часть -->
-        <main class="testdrive-main" id="testdriveMain">
+        <main class="testdrive-main">
 
             <!-- Индикатор прогресса -->
             <div class="progress-box">
@@ -869,7 +848,7 @@
 
             <!-- Секция сертификата -->
             <div class="certificate-section" id="certSection">
-                <h3 class="cert-locked-title">Именной сертификат откроется здесь после прохождения всех трёх шагов</h3>
+                <p class="cert-locked-hint">Именной сертификат откроется здесь после прохождения всех трёх шагов</p>
 
                 <div id="certUnlockedContent">
                     <!-- Форма ввода данных -->
@@ -1217,7 +1196,6 @@
             const allSteps = document.querySelectorAll('.step-card');
             const completedSteps = document.querySelectorAll('.step-card.completed');
             const certSection = document.getElementById('certSection');
-            const testdriveMain = document.getElementById('testdriveMain');
             
             const count = completedSteps.length;
             document.getElementById('progressCount').innerText = count;
@@ -1225,14 +1203,12 @@
 
             if (count === allSteps.length) {
                 const wasAlreadyVisible = certSection.classList.contains('active');
-                testdriveMain.classList.add('all-completed');
                 certSection.classList.add('active');
                 if (!wasAlreadyVisible) {
                     certSection.scrollIntoView({ behavior: 'smooth' });
                     launchFireworks();
                 }
             } else {
-                testdriveMain.classList.remove('all-completed');
                 certSection.classList.remove('active');
             }
         }
