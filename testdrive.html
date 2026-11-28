@@ -380,27 +380,23 @@
             transform: translateY(0);
         }
 
-        /* Секция сертификата */
+        /* Секция сертификата (скрыта до прохождения всех 3 шагов) */
         .certificate-section {
-            background: linear-gradient(135deg, rgba(13, 40, 75, 0.75) 0%, rgba(4, 14, 30, 0.85) 100%);
-            border: 2px solid rgba(0, 210, 255, 0.2);
+            display: none;
+            background: linear-gradient(135deg, rgba(13, 40, 75, 0.88) 0%, rgba(4, 14, 30, 0.94) 100%);
+            border: 2px solid #4df3ff;
+            box-shadow: 0 20px 40px rgba(0, 210, 255, 0.35);
             border-radius: 16px;
             padding: 18px 25px;
             text-align: center;
             width: 100%;
             box-sizing: border-box;
-            opacity: 0.5;
-            pointer-events: none;
-            filter: grayscale(30%);
             transition: all 0.5s ease;
         }
 
         .certificate-section.active {
-            opacity: 1;
-            pointer-events: auto;
-            filter: none;
-            border-color: #4df3ff;
-            box-shadow: 0 20px 40px rgba(0, 210, 255, 0.35);
+            display: block;
+            animation: labFadeIn 0.4s ease forwards;
         }
 
         .certificate-section h3 {
@@ -593,55 +589,32 @@
             }
 
             .testdrive-header {
-                padding: 10px 12px;
+                padding: 10px 14px;
                 flex-direction: row !important;
                 align-items: center !important;
-                justify-content: space-between !important;
-                gap: 8px !important;
+                justify-content: flex-start !important;
             }
 
             .testdrive-header .logo-box {
-                flex: 1 !important;
-                min-width: 0 !important;
-                gap: 8px !important;
+                gap: 10px !important;
             }
 
             .testdrive-header .logo-img {
-                width: 32px !important;
-                height: 32px !important;
+                width: 34px !important;
+                height: 34px !important;
                 flex-shrink: 0 !important;
             }
 
-            .testdrive-header .logo-text {
-                min-width: 0 !important;
-            }
-
             .testdrive-header .logo-text h1 {
-                font-size: 12.5px !important;
+                font-size: 16px !important;
                 white-space: nowrap !important;
-                overflow: hidden !important;
-                text-overflow: ellipsis !important;
                 margin: 0 !important;
                 line-height: 1.2 !important;
             }
 
-            .testdrive-header .logo-text p {
-                font-size: 9px !important;
-                white-space: nowrap !important;
-                overflow: hidden !important;
-                text-overflow: ellipsis !important;
-                margin: 0 !important;
-            }
-
-            .header-buttons {
-                flex-direction: row !important;
-                gap: 6px !important;
-                flex-shrink: 0 !important;
-            }
-
-            .top-action-btn {
-                padding: 5px 8px !important;
-                font-size: 10px !important;
+            .testdrive-header .logo-text p,
+            .testdrive-header .header-buttons {
+                display: none !important;
             }
 
             .progress-box {
@@ -820,7 +793,7 @@
 
             </div>
 
-            <!-- Секция сертификата -->
+            <!-- Секция сертификата (появляется после прохождения всех 3 шагов) -->
             <div class="certificate-section" id="certSection">
                 
                 <!-- Форма ввода данных -->
@@ -888,6 +861,19 @@
         let specialtyConfigMap = {};
         let linksLoadedPromise = Promise.resolve();
         let completeStep3OnClose = false;
+
+        function syncMobileHeaderBrand() {
+            const h1 = document.querySelector('.testdrive-header .logo-text h1');
+            if (!h1) return;
+            if (!h1.dataset.fullText) {
+                h1.dataset.fullText = h1.textContent.trim();
+            }
+            if (window.innerWidth <= 768) {
+                h1.textContent = 'Pro-BGUT';
+            } else {
+                h1.textContent = h1.dataset.fullText;
+            }
+        }
 
         // Статично: "Лаборатории кафедры"
         // Динамично из базы: "название кафедры"
@@ -1121,7 +1107,10 @@
             }
         });
 
+        window.addEventListener('resize', syncMobileHeaderBrand);
+
         function initTestDrive() {
+            syncMobileHeaderBrand();
             loadSpecialtyLinks();
 
             const step1Completed = localStorage.getItem('step1Completed');
@@ -1157,8 +1146,9 @@
             document.getElementById('progressBar').style.width = (count / 3 * 100) + '%';
 
             if (count === allSteps.length) {
-                if (!certSection.classList.contains('active')) {
-                    certSection.classList.add('active');
+                const wasAlreadyVisible = certSection.classList.contains('active');
+                certSection.classList.add('active');
+                if (!wasAlreadyVisible) {
                     certSection.scrollIntoView({ behavior: 'smooth' });
                     launchFireworks();
                 }
