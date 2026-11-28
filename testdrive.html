@@ -589,10 +589,10 @@
             }
 
             .testdrive-header {
-                padding: 10px 14px;
-                flex-direction: row !important;
-                align-items: center !important;
-                justify-content: flex-start !important;
+                padding: 10px 12px;
+                flex-direction: column !important;
+                align-items: stretch !important;
+                gap: 10px !important;
             }
 
             .testdrive-header .logo-box {
@@ -612,9 +612,22 @@
                 line-height: 1.2 !important;
             }
 
-            .testdrive-header .logo-text p,
-            .testdrive-header .header-buttons {
+            .testdrive-header .logo-text p {
                 display: none !important;
+            }
+
+            .testdrive-header .header-buttons {
+                display: grid !important;
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 8px !important;
+                width: 100% !important;
+            }
+
+            .top-action-btn {
+                width: 100% !important;
+                padding: 7px 10px !important;
+                font-size: 12px !important;
+                text-align: center !important;
             }
 
             .progress-box {
