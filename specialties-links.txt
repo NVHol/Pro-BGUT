@@ -24,7 +24,7 @@
 
 Зерновая биоинженерия | https://nvhol.github.io/Pro-BGUT-All/ | технологии хлебопродуктов | Лаборатория 1:https://realty.yandex.ru/d3-embedded/player/0ef34610-baea-471a-a53b-78141bfb4c7a | Лаборатория 2:https://realty.yandex.ru/d3-embedded/player/7ddbac4d-d4fd-4620-a822-b6a5b783d276 | Лаборатория 3:https://realty.yandex.ru/d3-embedded/player/ac096f3f-226a-4a98-8694-9479eb1d6321 |
 
-Технология бродильных производств и виноделия | https://nvhol.github.io/Pro-BGUT-All/ | технологии пищевых производств | Лаборатория 1 :https://realty.yandex.ru/d3-embedded/player/a5a88322-c0cb-46ee-9af7-99f70b258c08 | Лаборатория 2:https://realty.yandex.ru/d3-embedded/player/e8bc51be-411f-4b4d-a54b-bf4abef8f036 | # |
+Технология бродильных производств и виноделия | https://nvhol.github.io/Pro-BGUT-TRB/ | технологии пищевых производств | Лаборатория 1 :https://realty.yandex.ru/d3-embedded/player/a5a88322-c0cb-46ee-9af7-99f70b258c08 | Лаборатория 2:https://realty.yandex.ru/d3-embedded/player/e8bc51be-411f-4b4d-a54b-bf4abef8f036 | # |
 
 Бизнес-инжиниринг в индустрии питания | https://nvhol.github.io/Pro-BGUT-All/ | товароведения и организации торговли | Лаборатория:https://realty.yandex.ru/d3-embedded/player/0cd9c7b2-6d02-4b6c-8ded-49cdbf5db796 | # | # |
 
