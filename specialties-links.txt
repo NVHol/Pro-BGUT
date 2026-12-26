@@ -34,4 +34,4 @@
 
 Экономическая безопасность промышленного предприятия | https://nvhol.github.io/Pro-BGUT-All/ | экономики и организации производства | Лаборатория:https://realty.yandex.ru/d3-embedded/player/912d2df8-4fa6-4ccd-bdeb-e5764b13444a | # | # |
 
-Технология индустрии гостеприимства | https://nvhol.github.io/Pro-BGUT-All/ | товароведения и организации торговли | Лаборатория:https://realty.yandex.ru/d3-embedded/player/aafcfe15-6085-435b-b390-c3e4ae71f58f | # | # |
+Технология индустрии гостеприимства | https://nvhol.github.io/Pro-BGUT-TIG/ | товароведения и организации торговли | Лаборатория:https://realty.yandex.ru/d3-embedded/player/aafcfe15-6085-435b-b390-c3e4ae71f58f | # | # |
